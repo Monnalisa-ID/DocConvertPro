@@ -1,11 +1,17 @@
 import mammoth from 'mammoth';
 import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 import * as pdfjsLib from 'pdfjs-dist';
 import { Document, Paragraph, TextRun, Packer } from 'docx';
 
 // Set up pdf.js worker URL
 // ponytail: using standard unpkg worker fallback for reliable zero-config client side PDF rendering
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version || '3.11.174'}/build/pdf.worker.min.js`;
+
+// ponytail: attach html2canvas globally for jsPDF html plugin
+if (typeof window !== 'undefined' && !window.html2canvas) {
+  window.html2canvas = html2canvas;
+}
 
 /**
  * Converts DOCX file to PDF client-side
@@ -22,11 +28,12 @@ export async function convertDocxToPdf(file, onProgress) {
 
     onProgress(65, 'Rendering PDF pages...');
     
-    // Create isolated container off-screen
+    // ponytail: position container at 0,0 behind UI (z-index -9999) so html2canvas renders actual text instead of empty bounds (-9999px)
     const container = document.createElement('div');
-    container.style.position = 'absolute';
-    container.style.left = '-9999px';
-    container.style.top = '-9999px';
+    container.style.position = 'fixed';
+    container.style.left = '0';
+    container.style.top = '0';
+    container.style.zIndex = '-9999';
     container.style.width = '700px';
     container.style.padding = '40px';
     container.style.background = '#ffffff';
@@ -45,8 +52,11 @@ export async function convertDocxToPdf(file, onProgress) {
 
     onProgress(85, 'Formatting PDF pages...');
     await pdf.html(container, {
+      html2canvas: { scale: 1 },
       callback: () => {
-        document.body.removeChild(container);
+        if (container.parentNode) {
+          document.body.removeChild(container);
+        }
       },
       x: 30,
       y: 30,
