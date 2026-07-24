@@ -5,18 +5,16 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { Document, Paragraph, TextRun, Packer } from 'docx';
 
 // Set up pdf.js worker URL
-// ponytail: using standard unpkg worker fallback for reliable zero-config client side PDF rendering
+
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version || '3.11.174'}/build/pdf.worker.min.js`;
 
-// ponytail: attach html2canvas globally for jsPDF html plugin
-if (typeof window !== 'undefined' && !window.html2canvas) {
-  window.html2canvas = html2canvas;
+
+const h2c = html2canvas.default || html2canvas;
+if (typeof window !== 'undefined') {
+  window.html2canvas = h2c;
 }
 
-/**
- * Converts DOCX file to PDF client-side
- * ponytail: using Mammoth HTML parser + jsPDF text/HTML rendering for fast zero-server conversion
- */
+
 export async function convertDocxToPdf(file, onProgress) {
   try {
     onProgress(15, 'Reading DOCX document...');
@@ -28,7 +26,7 @@ export async function convertDocxToPdf(file, onProgress) {
 
     onProgress(65, 'Rendering PDF pages...');
     
-    // ponytail: position container at 0,0 behind UI (z-index -9999) so html2canvas renders actual text instead of empty bounds (-9999px)
+    
     const container = document.createElement('div');
     container.style.position = 'fixed';
     container.style.left = '0';
@@ -80,10 +78,7 @@ export async function convertDocxToPdf(file, onProgress) {
   }
 }
 
-/**
- * Converts PDF file to DOCX client-side
- * ponytail: extracts PDF text layers with pdfjs-dist and structures into DOCX paragraphs
- */
+
 export async function convertPdfToDocx(file, onProgress) {
   try {
     onProgress(15, 'Reading PDF file...');

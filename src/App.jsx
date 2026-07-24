@@ -9,7 +9,7 @@ import Footer from './components/Footer';
 import { convertDocxToPdf, convertPdfToDocx } from './utils/converter';
 import { Play, X, Key } from 'lucide-react';
 
-// ponytail: single central App component managing state & conversion flow
+
 export default function App() {
   const [theme, setTheme] = useState('light');
   const [mode, setMode] = useState('word-to-pdf'); // 'word-to-pdf' | 'pdf-to-word'

@@ -17,6 +17,9 @@ const removeJspdfSourcemap = () => ({
 
 export default defineConfig({
   plugins: [removeJspdfSourcemap(), react()],
+  optimizeDeps: {
+    include: ['html2canvas', 'jspdf']
+  },
   build: {
     minify: false
   }
