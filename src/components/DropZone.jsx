@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { UploadCloud, File, AlertTriangle, CheckCircle2, X } from 'lucide-react';
 
-// ponytail: drag drop zone with instant format & size validation (10MB limit)
 export default function DropZone({ mode, onFileSelected, selectedFile, onClearFile, error, setError }) {
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef(null);
@@ -148,11 +147,11 @@ export default function DropZone({ mode, onFileSelected, selectedFile, onClearFi
           </button>
         </div>
       ) : (
-        <div className="card animate-fade-in" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', overflow: 'hidden' }}>
+        <div className="card animate-fade-in" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 200px' }}>
             <div style={{
-              width: '48px',
-              height: '48px',
+              width: '44px',
+              height: '44px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--primary-light)',
               color: 'var(--primary)',
@@ -161,26 +160,26 @@ export default function DropZone({ mode, onFileSelected, selectedFile, onClearFi
               justifyContent: 'center',
               flexShrink: 0
             }}>
-              <File size={24} />
+              <File size={22} />
             </div>
 
-            <div style={{ overflow: 'hidden' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{
                 fontWeight: 600,
                 color: 'var(--text-main)',
-                fontSize: '0.95rem',
+                fontSize: '0.9rem',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                maxWidth: '400px'
+                maxWidth: '100%'
               }}>
                 {selectedFile.name}
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.15rem', flexWrap: 'wrap' }}>
                 <span>{formatFileSize(selectedFile.size)}</span>
                 <span>•</span>
                 <span style={{ color: 'var(--success)', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
-                  <CheckCircle2 size={12} /> Ready for conversion
+                  <CheckCircle2 size={12} /> Ready
                 </span>
               </div>
             </div>

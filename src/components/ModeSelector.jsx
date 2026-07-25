@@ -1,22 +1,15 @@
 import React from 'react';
 import { FileText, FileSpreadsheet, ArrowRightLeft } from 'lucide-react';
 
-// ponytail: tab switcher for mode selection with clear active indicator
+
 export default function ModeSelector({ mode, setMode, disabled }) {
   return (
-    <div style={{ textAlign: 'center', margin: '2rem 0 1.5rem 0' }}>
-      <div style={{
-        display: 'inline-flex',
-        background: 'var(--bg-subtle)',
-        padding: '6px',
-        borderRadius: 'var(--radius-lg)',
-        border: '1px solid var(--border)',
-        gap: '6px'
-      }}>
+    <div style={{ textAlign: 'center', margin: '1.5rem 0' }}>
+      <div className="mode-selector-group">
         <button
           onClick={() => !disabled && setMode('word-to-pdf')}
           disabled={disabled}
-          className="btn"
+          className="btn mode-selector-btn"
           style={{
             backgroundColor: mode === 'word-to-pdf' ? 'var(--bg-card)' : 'transparent',
             color: mode === 'word-to-pdf' ? 'var(--primary)' : 'var(--text-muted)',
@@ -37,7 +30,7 @@ export default function ModeSelector({ mode, setMode, disabled }) {
         <button
           onClick={() => !disabled && setMode('pdf-to-word')}
           disabled={disabled}
-          className="btn"
+          className="btn mode-selector-btn"
           style={{
             backgroundColor: mode === 'pdf-to-word' ? 'var(--bg-card)' : 'transparent',
             color: mode === 'pdf-to-word' ? 'var(--primary)' : 'var(--text-muted)',

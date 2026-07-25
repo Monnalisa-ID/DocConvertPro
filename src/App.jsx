@@ -85,11 +85,11 @@ export default function App() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header theme={theme} toggleTheme={toggleTheme} />
 
-      <main className="container" style={{ flex: 1, padding: '2rem 1.5rem' }}>
+      <main className="container" style={{ flex: 1, padding: '1.5rem 1rem' }}>
         {/* Hero Section */}
-        <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 1.5rem auto' }}>
+        <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 1rem auto' }}>
           <h1 style={{
-            fontSize: '2.4rem',
+            fontSize: 'clamp(1.6rem, 5vw, 2.4rem)',
             fontWeight: 800,
             letterSpacing: '-0.03em',
             color: 'var(--text-main)',
@@ -99,7 +99,7 @@ export default function App() {
             Convert <span style={{ color: 'var(--primary)' }}>Word</span> & <span style={{ color: 'var(--primary)' }}>PDF</span> Documents Instantly
           </h1>
 
-          <p style={{ fontSize: '1rem', color: 'var(--text-muted)' }}>
+          <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)' }}>
             No uploads, no file logs, and no server storage. Everything runs 100% locally inside your web browser.
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function App() {
                 <div className="animate-fade-in" style={{ textAlign: 'center', marginTop: '1.25rem' }}>
                   <button
                     onClick={handleStartConversion}
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-mobile-full"
                     style={{
                       padding: '0.9rem 2.5rem',
                       fontSize: '1.05rem',

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Loader2, ShieldCheck, XCircle } from 'lucide-react';
 
-// ponytail: clean progress indicator with animated percent bar and status message
+
 export default function ProgressIndicator({ progress, statusMessage, onCancel }) {
   return (
     <div className="card animate-fade-in" style={{ textAlign: 'center', padding: '2.5rem 2rem' }}>

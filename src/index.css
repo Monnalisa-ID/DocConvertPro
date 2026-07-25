@@ -96,6 +96,12 @@ body {
   width: 100%;
 }
 
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -112,6 +118,12 @@ body {
   transition: var(--transition);
   outline: none;
   min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  .btn-mobile-full {
+    width: 100% !important;
+  }
 }
 
 .btn:focus-visible {
@@ -175,6 +187,12 @@ body {
   overflow: hidden;
 }
 
+@media (max-width: 640px) {
+  .dropzone {
+    padding: 2rem 1rem;
+  }
+}
+
 .dropzone:hover, .dropzone.active {
   border-color: var(--primary);
   background-color: var(--primary-light);
@@ -235,6 +253,82 @@ body {
   padding: 1.75rem;
   box-shadow: var(--shadow-md);
   transition: var(--transition);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+/* Header Responsive Styles */
+.header-badge-text {
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .header-badge-text {
+    display: none;
+  }
+}
+
+/* Mode Selector Responsive Styles */
+.mode-selector-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  gap: 6px;
+  width: auto;
+}
+
+@media (max-width: 520px) {
+  .mode-selector-group {
+    display: flex;
+    width: 100%;
+  }
+  .mode-selector-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.6rem 0.5rem !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Result View Responsive Actions */
+.result-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .result-banner-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .result-banner-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Footer Responsive Layout */
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 /* Animations */

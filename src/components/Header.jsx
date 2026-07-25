@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Moon, Sun, FileCode } from 'lucide-react';
 
-// ponytail: clean header with dark mode toggle and privacy status badge
+
 export default function Header({ theme, toggleTheme }) {
   return (
     <header style={{
@@ -45,10 +45,10 @@ export default function Header({ theme, toggleTheme }) {
         </div>
 
         {/* Security Badge & Theme Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div className="badge badge-success" style={{ padding: '0.4rem 0.8rem', fontSize: '0.75rem' }}>
-            <ShieldCheck size={14} />
-            <span>Zero Data Storage • 100% Client-Side</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className="badge badge-success" style={{ padding: '0.4rem 0.6rem', fontSize: '0.75rem' }}>
+            <ShieldCheck size={14} style={{ flexShrink: 0 }} />
+            <span><span className="header-badge-text">Zero Data Storage • </span>100% Offline</span>
           </div>
 
           <button

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Lock, Cpu, Trash2, ShieldCheck } from 'lucide-react';
 
-// ponytail: security notice highlighting zero server storage & privacy assurance
 export default function SecurityNotice() {
   const features = [
     {
@@ -27,20 +26,20 @@ export default function SecurityNotice() {
   ];
 
   return (
-    <div style={{ marginTop: '3.5rem', marginBottom: '2rem' }}>
-      <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)' }}>
+    <div style={{ marginTop: '2.5rem', marginBottom: '2rem' }}>
+      <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>
           Why DocConvert Privacy Standard?
         </h3>
-        <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
           Built with privacy-first engineering so sensitive files stay completely private on your computer.
         </p>
       </div>
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-        gap: '1.25rem'
+        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+        gap: '1rem'
       }}>
         {features.map((item, idx) => (
           <div key={idx} className="card" style={{ padding: '1.35rem' }}>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Download, CheckCircle2, RefreshCw, Eye, FileCheck, ShieldCheck } from 'lucide-react';
 
-// ponytail: result view with preview pane, download button, and reset action
+
 export default function ResultView({ result, mode, onReset }) {
   const [activeTab, setActiveTab] = useState('preview');
 
@@ -52,7 +52,7 @@ export default function ResultView({ result, mode, onReset }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="result-banner-actions">
           <button onClick={onReset} className="btn btn-outline" style={{ fontSize: '0.85rem' }}>
             <RefreshCw size={16} /> Convert Another
           </button>
@@ -64,7 +64,7 @@ export default function ResultView({ result, mode, onReset }) {
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <button
           onClick={() => setActiveTab('preview')}
           className="btn btn-secondary"
@@ -100,9 +100,10 @@ export default function ResultView({ result, mode, onReset }) {
           backgroundColor: 'var(--bg-subtle)',
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius-md)',
-          padding: '1.5rem',
+          padding: '1rem',
           maxHeight: '450px',
           overflowY: 'auto',
+          overflowX: 'auto',
           color: 'var(--text-main)',
           fontSize: '0.9rem'
         }}>
@@ -112,10 +113,11 @@ export default function ResultView({ result, mode, onReset }) {
               style={{
                 backgroundColor: '#ffffff',
                 color: '#000000',
-                padding: '2rem',
+                padding: '1.25rem',
                 borderRadius: 'var(--radius-sm)',
                 boxShadow: 'var(--shadow-sm)',
-                fontFamily: 'Helvetica, Arial, sans-serif'
+                fontFamily: 'Helvetica, Arial, sans-serif',
+                overflowX: 'auto'
               }}
             />
           ) : (
@@ -124,7 +126,9 @@ export default function ResultView({ result, mode, onReset }) {
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.85rem',
-                lineHeight: '1.6'
+                lineHeight: '1.6',
+                overflowX: 'auto',
+                whiteSpace: 'pre-wrap'
               }}
             />
           )}
